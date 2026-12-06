@@ -3,431 +3,493 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GameVerse | 3D Game & Mobile Development</title>
-    <meta name="description" content="Official website of GameVerse. CEO Ahmad Imtiaz. Professional mobile game development, 3D modeling, UI/UX design, and game programming.">
-    <!-- Custom Colorful Round GV Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ef4444'/%3E%3Cstop offset='50%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23grad)'/%3E%3Ctext x='50' y='65' font-size='42' font-weight='900' font-family='Arial, sans-serif' fill='%23ffffff' text-anchor='middle'%3EGV%3C/text%3E%3C/svg%3E">
+    <title>GameVerse Studio | 3D Game & Mobile Development</title>
+    <meta name="description" content="Official website of GameVerse Studio. CEO Ahmad Imtiaz. Download official 3D mobile games, watch trailers, and follow our studio.">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         body { 
-            background-color: #f8fafc; 
-            color: #1e293b; 
+            background-color: #05070b; 
+            color: #f3f4f6; 
             font-family: 'Inter', system-ui, sans-serif; 
-            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(185, 28, 28, 0.08) 0%, transparent 40%),
+                linear-gradient(to bottom, #05070b, #0b0f19);
+            background-attachment: fixed;
         }
-        .hero-banner {
-            background: linear-gradient(135deg, #1e1b4b 0%, #7f1d1d 50%, #312e81 100%);
-            background-size: 200% 200%;
-            animation: gradientMove 10s ease infinite;
-        }
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        /* Heavy entry animations from outside screen */
-        @keyframes slideFromFarLeft {
-            0% { opacity: 0; transform: translateX(-150px); }
-            100% { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes slideFromFarRight {
-            0% { opacity: 0; transform: translateX(150px); }
-            100% { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes slideFromBottom {
-            0% { opacity: 0; transform: translateY(100px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        .animate-from-left { animation: slideFromFarLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .animate-from-right { animation: slideFromFarRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .animate-from-bottom { animation: slideFromBottom 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-        .game-card { transition: all 0.3s ease; }
-        .game-card:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -5px rgba(239, 68, 68, 0.2); }
-        .red-gradient-btn { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
-        .red-gradient-btn:hover { background: linear-gradient(135deg, #dc2626 100%, #b91c1c 100%); }
+        .gradient-text { background: linear-gradient(135deg, #ef4444, #dc2626, #b91c1c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-card { background: rgba(13, 18, 30, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(239, 68, 68, 0.25); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); }
+        .glass-card:hover { border-color: rgba(239, 68, 68, 0.7); transform: translateY(-4px); box-shadow: 0 12px 40px 0 rgba(220, 38, 38, 0.2); }
     </style>
 </head>
 <body class="flex flex-col min-h-screen selection:bg-red-600 selection:text-white">
 
     <!-- Navbar -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="container mx-auto px-6 py-3.5 flex justify-between items-center">
-            <!-- GameVerse Logo -->
-            <a href="#" class="text-2xl font-black tracking-tight text-slate-900 flex items-center gap-2">
-                <span class="red-gradient-btn text-white px-3 py-1 rounded-xl shadow-md flex items-center gap-1 text-base">
-                    <i class="fas fa-gamepad"></i> GV
-                </span>
-                <span class="tracking-wide">Game<span class="text-red-600">Verse</span></span>
+    <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-red-950/50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black tracking-wider text-white flex items-center gap-2">
+                <span class="text-red-500"><i class="fas fa-gamepad"></i></span> Game<span class="text-red-500">Verse</span>
             </a>
-            <div class="hidden md:flex space-x-8 text-slate-600 font-semibold text-sm">
-                <a href="#games" class="hover:text-red-600 transition">Games</a>
-                <a href="#about" class="hover:text-red-600 transition">About CEO</a>
-                <a href="#services" class="hover:text-red-600 transition">Services</a>
-                <a href="#contact" class="hover:text-red-600 transition">Contact</a>
+            <div class="hidden md:flex space-x-8 text-slate-300 font-semibold text-sm">
+                <a href="#downloads" class="hover:text-red-400 transition">Download Games</a>
+                <a href="#games" class="hover:text-red-400 transition">Trailers</a>
+                <a href="#services" class="hover:text-red-400 transition">Services</a>
+                <a href="#about" class="hover:text-red-400 transition">About CEO</a>
             </div>
-            <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" rel="noopener noreferrer" 
-               class="red-gradient-btn text-white font-bold text-xs uppercase px-5 py-2.5 rounded-xl transition shadow-md shadow-red-600/20 flex items-center gap-2">
-               <i class="fab fa-google-play"></i> Dev Portal
-            </a>
+            
+            <div class="flex items-center gap-3">
+                <!-- Follow / Unfollow Button -->
+                <button id="followBtn" onclick="toggleFollow()" 
+                    class="bg-slate-800 hover:bg-red-600 border border-red-500/50 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-full transition flex items-center gap-2 shadow-md">
+                    <i id="followIcon" class="fas fa-user-plus text-red-400"></i> 
+                    <span id="followText">Follow</span>
+                    <span id="followerCount" class="bg-red-950 text-red-300 px-2 py-0.5 rounded-full text-[11px]">1,240</span>
+                </button>
+
+                <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" rel="noopener noreferrer" 
+                   class="hidden sm:flex bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-full transition shadow-lg shadow-red-600/30 items-center gap-2">
+                   <i class="fab fa-google-play"></i> Play Console
+                </a>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero Section with Outside-Screen Entry Animations -->
-    <section class="pt-28 pb-16 px-6 hero-banner text-white relative overflow-hidden">
-        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
-            <div class="animate-from-left">
-                <span class="bg-black/30 text-red-300 border border-red-400/40 text-xs px-3.5 py-1.5 rounded-full font-bold uppercase tracking-widest inline-block mb-4 shadow-sm">
-                    Leading Mobile Game Publisher
-                </span>
-                <h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight tracking-tight uppercase text-white drop-shadow-md">
-                    GAME<span class="text-red-400">VERSE</span>
-                </h1>
-                <p class="text-slate-100 text-base md:text-lg mb-8 leading-relaxed font-normal drop-shadow">
-                    Next-Gen 3D Mobile Games & Immersive Racing Simulators. Built by professional game developers, 3D artists, and software engineers.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#games" class="red-gradient-btn text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-red-600/40 transition flex items-center gap-2 border border-red-400/30">
-                        <i class="fas fa-play"></i> Explore Games
-                    </a>
-                    <a href="tel:03090503003" class="bg-slate-900/80 hover:bg-slate-900 text-white font-semibold px-8 py-3.5 rounded-xl transition border border-white/20 backdrop-blur-sm">
-                        <i class="fas fa-phone-alt mr-2 text-red-400"></i> 03090503003
-                    </a>
-                </div>
-            </div>
-            <!-- Video Container coming from far right outside screen -->
-            <div class="relative bg-black/40 p-3 rounded-3xl border border-white/20 shadow-2xl backdrop-blur-sm animate-from-right">
-                <div class="aspect-video rounded-2xl overflow-hidden bg-black flex items-center justify-center relative">
-                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/l7EynldIeHg" title="Real Racing Car Trailer" frameborder="0" allowfullscreen></iframe>
-                </div>
-            </div>
+    <!-- Hero Section -->
+    <section class="pt-36 pb-16 px-6 container mx-auto text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 bg-red-950/80 border border-red-700/50 text-red-400 text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-widest mb-6 shadow-lg shadow-red-900/20">
+            <i class="fas fa-shield-alt"></i> Official Game Hub & Development Studio
         </div>
-    </section>
-
-    <!-- GameVerse Exclusive Games Section -->
-    <section id="games" class="py-16 container mx-auto px-6">
-        <div class="flex justify-between items-center mb-10">
-            <div>
-                <h2 class="text-2xl md:text-3xl font-black text-slate-900">GameVerse Exclusive Games</h2>
-                <p class="text-slate-500 text-sm mt-1">Play and discover top published games from our development portfolio.</p>
-            </div>
-            <div class="flex gap-2">
-                <button onclick="switchTab(1)" id="btn-1" class="w-8 h-8 rounded-full red-gradient-btn text-white flex items-center justify-center font-bold text-sm cursor-pointer shadow-md">01</button>
-                <button onclick="switchTab(2)" id="btn-2" class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-red-600 hover:text-white transition">02</button>
-                <button onclick="switchTab(3)" id="btn-3" class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-red-600 hover:text-white transition">03</button>
-            </div>
-        </div>
-
-        <!-- Panel 01 -->
-        <div id="panel-1" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-            <a href="https://play.google.com/store/apps/details?id=com.as.vegas.crime.game.maimi.gangster.simulator" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80" alt="Vice City Crime Simulator Game" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Vice City Crime Simulator Game</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> Aerie Solutions 2022</p>
-                </div>
+        <h1 class="text-4xl md:text-7xl font-black mb-6 leading-tight max-w-4xl">
+            Download & Play <span class="text-red-500">Next-Gen 3D</span> Mobile Games
+        </h1>
+        <p class="text-slate-400 text-base md:text-xl max-w-2xl mb-8 leading-relaxed">
+            Led by CEO <strong>Ahmad Imtiaz</strong>. Download our official Android APKs directly from our website, watch gameplay trailers, and follow our studio for instant game updates.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center mb-12">
+            <a href="#downloads" class="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-red-600/30 transition flex items-center gap-3">
+                <i class="fas fa-download text-lg"></i> Download Games (Free APK)
             </a>
-            <a href="https://play.google.com/store/apps/details?id=com.bwt.modern.drift.car.racing.game" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&auto=format&fit=crop&q=80" alt="Modern Drift Car 3D Racing" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Modern Drift Car 3D Racing</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> Bluewire Tech</p>
-                </div>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.as.us.highway.bus.drive.game" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=800&auto=format&fit=crop&q=80" alt="Highway Bus Simulator" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Highway Bus Simulator</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> Aerie Solutions 2022</p>
-                </div>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.ti.police.Simulator.Car.Game" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=800&auto=format&fit=crop&q=80" alt="Police Car Driving 3D" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Police Simulator Car Game</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> Twins Inc.</p>
-                </div>
-            </a>
-        </div>
-
-        <!-- Panel 02 -->
-        <div id="panel-2" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 hidden">
-            <a href="https://play.google.com/store/apps/details?id=cog.idle.lumber.tycoon" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&auto=format&fit=crop&q=80" alt="Cyber Action 3D" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Cyber Action 3D</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> CoreOne Games</p>
-                </div>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.car.drifting.race.game" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=800&auto=format&fit=crop&q=80" alt="Stunt Master Arena" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Stunt Master Arena</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> CoreOne Games</p>
-                </div>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.core.car.driving.simulator" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?w=800&auto=format&fit=crop&q=80" alt="Speed Drift Pro" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Speed Drift Pro</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> CoreOne Games</p>
-                </div>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.as.vegas.crime.game.maimi.gangster.simulator" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=800&auto=format&fit=crop&q=80" alt="Urban Crime Fighter" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Urban Crime Fighter</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> CoreOne Games</p>
-                </div>
-            </a>
-        </div>
-
-        <!-- Panel 03 -->
-        <div id="panel-3" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 hidden">
-            <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&auto=format&fit=crop&q=80" alt="Bluewire Racing Elite" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Bluewire Racing Elite</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> Bluewire Tech</p>
-                </div>
-            </a>
-            <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80" alt="Extreme Drift 3D" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Extreme Drift 3D</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> Bluewire Tech</p>
-                </div>
-            </a>
-            <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&auto=format&fit=crop&q=80" alt="Offroad Mountain Bus" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Offroad Mountain Bus</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> Bluewire Tech</p>
-                </div>
-            </a>
-            <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" class="game-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm block">
-                <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80" alt="Gangster City Wars" class="w-full h-full object-cover">
-                </div>
-                <div class="p-4">
-                    <h3 class="font-bold text-slate-900 text-base">Gangster City Wars</h3>
-                    <p class="text-xs text-red-600 font-semibold mt-1"><i class="fab fa-google-play"></i> Bluewire Tech</p>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <!-- Services & About Info Section with Interactive Buttons -->
-    <section id="services" class="py-16 bg-slate-100 border-t border-slate-200">
-        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Office Timings Box -->
-            <div onclick="showFeatureAlert('Office Timings', 'Available daily from 09:00 AM to 06:00 PM for professional coordination and development support at Pace Plaza, Bahawalpur.')" 
-                 class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 cursor-pointer hover:border-red-500 transition group">
-                <div class="text-red-600 text-2xl mb-4 group-hover:scale-110 transition"><i class="fas fa-clock"></i></div>
-                <h4 class="font-bold text-lg mb-2 text-slate-900">Office Timings <i class="fas fa-arrow-right text-xs text-red-500 ml-1"></i></h4>
-                <p class="text-slate-600 text-sm">09:00 AM to 06:00 PM available for professional coordination and development support.</p>
-            </div>
-            <!-- 50 Persons Team Box (Interactive 50 Pakistani Employees Showcase) -->
-            <div onclick="showRandomEmployee()" 
-                 class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 cursor-pointer hover:border-red-500 transition group">
-                <div class="text-red-600 text-2xl mb-4 group-hover:scale-110 transition"><i class="fas fa-users"></i></div>
-                <h4 class="font-bold text-lg mb-2 text-slate-900">50 Persons Team <i class="fas fa-sparkles text-xs text-red-500 ml-1"></i></h4>
-                <p class="text-slate-600 text-sm">Click here to view live random profiles from our expert 50+ Pakistani development team.</p>
-            </div>
-            <!-- High Quality Standards Box -->
-            <div onclick="showFeatureAlert('High Quality Standards', 'All games built by GameVerse undergo strict ISO standard graphics review, Unity optimization, and automated testing under CEO Ahmad Imtiaz.')" 
-                 class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 cursor-pointer hover:border-red-500 transition group">
-                <div class="text-red-600 text-2xl mb-4 group-hover:scale-110 transition"><i class="fas fa-award"></i></div>
-                <h4 class="font-bold text-lg mb-2 text-slate-900">High Quality Standards <i class="fas fa-arrow-right text-xs text-red-500 ml-1"></i></h4>
-                <p class="text-slate-600 text-sm">ISO standard graphics and smooth Unity programming optimized for Play Console.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Modal Popup for Team & Features -->
-    <div id="interactiveModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative animate-from-bottom">
-            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">
-                <i class="fas fa-times"></i>
+            <button onclick="openUploadModal()" class="glass-card hover:bg-slate-800/80 text-white font-semibold px-6 py-3.5 rounded-xl transition flex items-center gap-3 border border-red-500/40">
+                <i class="fas fa-cloud-upload-alt text-red-400"></i> Upload New Game
             </button>
-            <div id="modalContent" class="text-center">
-                <!-- Content injected dynamically -->
+        </div>
+
+        <!-- Quick Stats Banner -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl mt-4">
+            <div class="glass-card p-4 rounded-xl text-center">
+                <i class="fas fa-award text-red-500 text-xl mb-1"></i>
+                <div class="font-bold text-white text-sm">High Quality</div>
+                <div class="text-xs text-slate-400">ISO Standard Graphics</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center">
+                <i class="fas fa-clock text-red-500 text-xl mb-1"></i>
+                <div class="font-bold text-white text-sm">09:00 AM to 06:00 PM</div>
+                <div class="text-xs text-slate-400">Office Timings</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center">
+                <i class="fas fa-users text-red-500 text-xl mb-1"></i>
+                <div class="font-bold text-white text-sm">50 Persons Team</div>
+                <div class="text-xs text-slate-400">Expert Developers</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center">
+                <i class="fas fa-heart text-red-500 text-xl mb-1"></i>
+                <div class="font-bold text-white text-sm" id="heroFollowers">1,240 Followers</div>
+                <div class="text-xs text-slate-400">Active Community</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MONETIZATION AD BANNER SLOT (Yahan apna AdSense / Adsterra code lagayein) -->
+    <div class="container mx-auto px-6 mb-12">
+        <div class="max-w-4xl mx-auto bg-slate-900/90 border border-dashed border-red-500/40 rounded-xl p-4 text-center">
+            <span class="text-[10px] uppercase tracking-widest text-slate-500 block mb-1">Advertisement / Sponsor Slot (Paste AdSense or Adsterra Banner Code Here)</span>
+            <div class="h-16 flex items-center justify-center text-slate-400 text-sm font-medium bg-slate-950/60 rounded-lg">
+                <i class="fas fa-ad text-red-500 mr-2"></i> 728x90 Leaderboard Ad Space — Earn Money on Every Visit & Download
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer id="contact" class="bg-slate-900 text-slate-400 py-12 mt-auto border-t border-slate-800">
-        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-sm">
+    <!-- DOWNLOADABLE GAMES SECTION (Games Upload & Download Hub) -->
+    <section id="downloads" class="py-16 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
             <div>
-                <h4 class="text-white font-bold mb-3 text-base">GAMEVERSE</h4>
-                <p class="mb-3 text-slate-400">Professional mobile game development led by CEO Ahmad Imtiaz.</p>
-                <p class="text-xs text-slate-500">Pace plaza, Modal Town A, Near Dubai chowk, Bahawalpur City</p>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-widest">Direct APK & PC Downloads</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-1">Official Game Store</h2>
             </div>
-            <div>
-                <h4 class="text-white font-bold mb-3 text-base">Contact Us</h4>
-                <p class="mb-2"><i class="fas fa-phone-alt text-red-500 mr-2"></i> 03090503003</p>
-                <p><i class="fas fa-envelope text-red-500 mr-2"></i> hrgameverse@gmail.com</p>
-            </div>
-            <div>
-                <h4 class="text-white font-bold mb-3 text-base">Play Console Profiles</h4>
-                <div class="flex flex-col gap-1.5 text-xs">
-                    <a href="https://play.google.com/store/apps/developer?id=Aerie+Solutions+2022" target="_blank" class="text-blue-400 hover:text-blue-300 transition hover:underline">
-                        <i class="fab fa-google-play mr-1"></i> Aerie Solutions 2022
+            <button onclick="openUploadModal()" class="bg-red-600 hover:bg-red-700 text-white text-sm font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 shadow-lg shadow-red-600/20">
+                <i class="fas fa-plus-circle"></i> + Add / Upload Game
+            </button>
+        </div>
+
+        <!-- Games Grid -->
+        <div id="gamesContainer" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Game Card 1 -->
+            <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition">
+                <div>
+                    <div class="relative h-48 bg-slate-900 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Real Racing Car 3D" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Android APK • 85 MB</span>
+                        <span class="absolute top-3 right-3 bg-slate-950/80 text-yellow-400 text-xs font-bold px-2.5 py-1 rounded-lg"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Real Racing Car 3D</h3>
+                        <p class="text-slate-400 text-sm mb-4">High-speed off-road & highway drifting simulation with realistic weather and 3D environments.</p>
+                        <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span><i class="fas fa-download text-red-500 mr-1"></i> <span class="dl-count">4,520</span> Downloads</span>
+                            <span>Version 2.4</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 pt-0 flex flex-col gap-2">
+                    <!-- Direct Download Button (Is link ko apne MediaFire / Google Drive / Server APK link se replace karein) -->
+                    <a href="#download-started" onclick="triggerDownload(this, 'Real_Racing_Car_3D_v2.4.apk')" 
+                       class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl text-center transition flex items-center justify-center gap-2 shadow-lg shadow-red-600/20">
+                        <i class="fas fa-download"></i> Download APK (Free)
                     </a>
-                    <a href="https://play.google.com/store/apps/developer?id=CoreOne+Games" target="_blank" class="text-blue-400 hover:text-blue-300 transition hover:underline">
-                        <i class="fab fa-google-play mr-1"></i> CoreOne Games
-                    </a>
-                    <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" class="text-blue-400 hover:text-blue-300 transition hover:underline">
-                        <i class="fab fa-google-play mr-1"></i> Bluewire Tech
+                    <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" 
+                       class="w-full bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-semibold py-2.5 rounded-xl text-center transition">
+                        <i class="fab fa-google-play text-green-400 mr-1"></i> Get it on Google Play
                     </a>
                 </div>
             </div>
+
+            <!-- Game Card 2 -->
+            <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition">
+                <div>
+                    <div class="relative h-48 bg-slate-900 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Cyber Strike Arena" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Android APK • 110 MB</span>
+                        <span class="absolute top-3 right-3 bg-slate-950/80 text-yellow-400 text-xs font-bold px-2.5 py-1 rounded-lg"><i class="fas fa-star"></i> 4.8</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Desert Offroad 4x4 Jeep</h3>
+                        <p class="text-slate-400 text-sm mb-4">Extreme mountain climbing and mud racing adventure with custom 4x4 suspension physics.</p>
+                        <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span><i class="fas fa-download text-red-500 mr-1"></i> <span class="dl-count">3,180</span> Downloads</span>
+                            <span>Version 1.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 pt-0 flex flex-col gap-2">
+                    <a href="#download-started" onclick="triggerDownload(this, 'Desert_Offroad_4x4.apk')" 
+                       class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl text-center transition flex items-center justify-center gap-2 shadow-lg shadow-red-600/20">
+                        <i class="fas fa-download"></i> Download APK (Free)
+                    </a>
+                    <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" 
+                       class="w-full bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-semibold py-2.5 rounded-xl text-center transition">
+                        <i class="fab fa-google-play text-green-400 mr-1"></i> Get it on Google Play
+                    </a>
+                </div>
+            </div>
+
+            <!-- Game Card 3 -->
+            <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition">
+                <div>
+                    <div class="relative h-48 bg-slate-900 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80" alt="City Bus Simulator" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Android APK • 95 MB</span>
+                        <span class="absolute top-3 right-3 bg-slate-950/80 text-yellow-400 text-xs font-bold px-2.5 py-1 rounded-lg"><i class="fas fa-star"></i> 4.7</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Modern City Coach Bus</h3>
+                        <p class="text-slate-400 text-sm mb-4">Pick and drop passengers across realistic city traffic with day/night cycle and interior view.</p>
+                        <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span><i class="fas fa-download text-red-500 mr-1"></i> <span class="dl-count">2,890</span> Downloads</span>
+                            <span>Version 3.1</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 pt-0 flex flex-col gap-2">
+                    <a href="#download-started" onclick="triggerDownload(this, 'Modern_City_Bus.apk')" 
+                       class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl text-center transition flex items-center justify-center gap-2 shadow-lg shadow-red-600/20">
+                        <i class="fas fa-download"></i> Download APK (Free)
+                    </a>
+                    <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" 
+                       class="w-full bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-semibold py-2.5 rounded-xl text-center transition">
+                        <i class="fab fa-google-play text-green-400 mr-1"></i> Get it on Google Play
+                    </a>
+                </div>
+            </div>
+
         </div>
-        <div class="container mx-auto px-6 border-t border-slate-800 pt-6 text-center text-xs text-slate-500">
-            <p>© 2026 GameVerse. All Rights Reserved. CEO: Ahmad Imtiaz</p>
+    </section>
+
+    <!-- Games & Video Trailers Section -->
+    <section id="games" class="py-20 bg-slate-950/40 border-t border-red-950/30 backdrop-blur-md">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Featured Game Trailer</h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Watch real gameplay and excellent environment design from our racing titles.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto glass-card rounded-2xl overflow-hidden p-4 border border-red-600/30 shadow-2xl">
+                <div class="relative aspect-video bg-slate-900 rounded-xl overflow-hidden">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/l7EynldIeHg" title="Real Racing Car Exelent environment" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="p-6 text-center">
+                    <span class="text-xs font-bold text-red-500 uppercase tracking-widest bg-red-950/80 px-3 py-1 rounded-full border border-red-800">3D Racing Simulation</span>
+                    <h3 class="text-2xl font-bold mt-3 mb-2">Real Racing Car - Excellent Environment</h3>
+                    <p class="text-slate-400 text-sm mb-6">Experience high-speed drifting, off-road tracks, and next-gen graphic simulations on Android.</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#downloads" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg shadow-red-600/30">
+                            <i class="fas fa-download"></i> Download APK Directly
+                        </a>
+                        <button onclick="toggleFollow()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3 rounded-xl border border-red-500/40 transition">
+                            <i class="fas fa-bell text-red-500"></i> Follow for Updates
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Our Core Expertise</h2>
+            <p class="text-slate-400 max-w-xl mx-auto">Comprehensive game development and design solutions for mobile platforms.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-2xl text-center transition">
+                <div class="w-16 h-16 bg-red-950/80 border border-red-600/40 rounded-2xl flex items-center justify-center mx-auto mb-6 text-red-500 text-2xl shadow-lg shadow-red-900/30">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">3D Game Development</h3>
+                <p class="text-slate-400 text-sm">Immersive 3D environments, realistic driving physics, and engaging gameplay loops.</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl text-center transition">
+                <div class="w-16 h-16 bg-red-950/80 border border-red-600/40 rounded-2xl flex items-center justify-center mx-auto mb-6 text-red-500 text-2xl shadow-lg shadow-red-900/30">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Graphic Designing</h3>
+                <p class="text-slate-400 text-sm">Stunning promotional posters, branding materials, store screenshots, and icons.</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl text-center transition">
+                <div class="w-16 h-16 bg-red-950/80 border border-red-600/40 rounded-2xl flex items-center justify-center mx-auto mb-6 text-red-500 text-2xl shadow-lg shadow-red-900/30">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">3D Modeling & Animation</h3>
+                <p class="text-slate-400 text-sm">Detailed vehicle assets, characters, props, and smooth rigged animations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CEO / Leadership Section -->
+    <section id="about" class="py-20 container mx-auto px-6 max-w-4xl">
+        <div class="glass-card p-8 md:p-12 rounded-3xl flex flex-col md:flex-row items-center gap-8 border border-red-600/30 shadow-2xl">
+            <img src="https://ui-avatars.com/api/?name=Ahmad+Imtiaz&background=dc2626&color=fff&size=250" 
+                 alt="Ahmad Imtiaz - CEO" 
+                 class="w-36 h-36 rounded-2xl object-cover border-2 border-red-500 shadow-lg shadow-red-600/30">
+            <div class="text-center md:text-left">
+                <span class="text-xs font-bold text-red-500 uppercase tracking-widest bg-red-950/80 px-3 py-1 rounded-full border border-red-800">Executive Leadership</span>
+                <h3 class="text-3xl font-black mt-3 mb-2">Ahmad Imtiaz</h3>
+                <p class="text-red-400 font-semibold mb-4">CEO & Founder, GameVerse Studio</p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    Directing overall studio operations, game design strategy, and mobile publishing with our 50-person expert team (Office Timings: 09:00 AM to 06:00 PM). Committed to delivering top-tier gaming experiences on Google Play & Web.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start items-center gap-4">
+                    <button onclick="toggleFollow()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-user-plus mr-1"></i> Follow CEO & Studio
+                    </button>
+                    <a href="tel:03090503003" class="text-slate-400 hover:text-red-500 transition text-lg" title="Phone"><i class="fas fa-phone-alt"></i></a>
+                    <a href="mailto:hrgameverse@gmail.com" class="text-slate-400 hover:text-red-500 transition text-lg" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact Details -->
+    <footer id="contact" class="bg-slate-950/80 border-t border-red-950/60 mt-auto py-16 backdrop-blur-lg">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10 mb-12 text-slate-400 text-sm">
+            <div>
+                <a href="#" class="text-xl font-black text-white mb-4 inline-block">GAME<span class="text-red-500">VERSE</span></a>
+                <p class="leading-relaxed mb-4">Professional mobile game studio powered by 50 professional team members. Office timing: 09:00 AM to 06:00 PM.</p>
+                <div class="text-xs text-slate-500 font-semibold">
+                    CEO: <span class="text-white">Ahmad Imtiaz</span>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider border-l-2 border-red-600 pl-2">Contact Information</h4>
+                <ul class="space-y-3">
+                    <li><a href="tel:03090503003" class="hover:text-red-400 transition flex items-center gap-3"><i class="fas fa-phone-alt text-red-500"></i> 03090503003</a></li>
+                    <li><a href="mailto:hrgameverse@gmail.com" class="hover:text-red-400 transition flex items-center gap-3"><i class="fas fa-envelope text-red-500"></i> hrgameverse@gmail.com</a></li>
+                    <li><a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" class="hover:text-red-400 transition flex items-center gap-3"><i class="fab fa-google-play text-green-500"></i> Play Console Developer Profile</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider border-l-2 border-red-600 pl-2">Office Address</h4>
+                <p class="leading-relaxed mb-4 flex items-start gap-3">
+                    <i class="fas fa-map-marker-alt text-red-500 mt-1"></i>
+                    <span>Pace plaza, Modal Town A, Near Dubai chowk, Bahawalpur City</span>
+                </p>
+                <a href="/app-ads.txt" class="text-xs bg-red-950/60 hover:bg-red-900 text-red-400 px-4 py-2 rounded-lg border border-red-800 inline-block transition">
+                    <i class="fas fa-file-code mr-1"></i> View app-ads.txt
+                </a>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 border-t border-red-950/40 pt-6 text-center text-xs text-slate-500">
+            <p>Managed & Developed under GameVerse Studio | CEO: <strong>Ahmad Imtiaz</strong></p>
+            <p class="mt-1">&copy; 2026 GameVerse. All Rights Reserved.</p>
         </div>
     </footer>
 
-    <!-- JavaScript for Tabs & Interactive 50 Pakistani Employees -->
+    <!-- UPLOAD GAME MODAL (CEO / Admin Panel) -->
+    <div id="uploadModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-2xl p-6 border border-red-500/40 relative">
+            <button onclick="closeUploadModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
+            <h3 class="text-2xl font-bold mb-1 text-white"><i class="fas fa-cloud-upload-alt text-red-500 mr-2"></i>Upload New Game</h3>
+            <p class="text-xs text-slate-400 mb-5">Apne game ka APK link (Google Drive, MediaFire, ya Hosting) aur details add karein.</p>
+            
+            <form onsubmit="addNewGame(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Game Title</label>
+                    <input type="text" id="gameTitle" required placeholder="e.g. Extreme Drift Racing 3D" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">File Size</label>
+                        <input type="text" id="gameSize" required placeholder="e.g. 92 MB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Version</label>
+                        <input type="text" id="gameVersion" required placeholder="e.g. 1.0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Direct APK / Download Link (or Monetized Shortlink)</label>
+                    <input type="url" id="gameLink" required placeholder="https://www.mediafire.com/file/..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Short Description</label>
+                    <textarea id="gameDesc" rows="2" required placeholder="Game ke baare mein mukhtasir likhein..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-red-600/30">
+                    Publish Game Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 border border-red-500 text-white px-5 py-3 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3 text-sm font-semibold">
+        <i class="fas fa-check-circle text-red-500 text-lg"></i>
+        <span id="toastMsg">Notification</span>
+    </div>
+
+    <!-- JavaScript for Follow/Unfollow, Downloads & Game Upload -->
     <script>
-        function switchTab(tabNum) {
-            document.getElementById('panel-1').classList.add('hidden');
-            document.getElementById('panel-2').classList.add('hidden');
-            document.getElementById('panel-3').classList.add('hidden');
+        // 1. Follow / Unfollow Logic (Saved in Browser)
+        let isFollowing = localStorage.getItem('gv_following') === 'true';
+        let baseFollowers = 1240;
 
-            document.getElementById('btn-1').className = 'w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-red-600 hover:text-white transition';
-            document.getElementById('btn-2').className = 'w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-red-600 hover:text-white transition';
-            document.getElementById('btn-3').className = 'w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-red-600 hover:text-white transition';
+        function updateFollowUI() {
+            const btn = document.getElementById('followBtn');
+            const icon = document.getElementById('followIcon');
+            const text = document.getElementById('followText');
+            const count = document.getElementById('followerCount');
+            const heroFollowers = document.getElementById('heroFollowers');
 
-            document.getElementById('panel-' + tabNum).classList.remove('hidden');
-            document.getElementById('btn-' + tabNum).className = 'w-8 h-8 rounded-full red-gradient-btn text-white flex items-center justify-center font-bold text-sm cursor-pointer shadow-md';
+            const currentTotal = isFollowing ? baseFollowers + 1 : baseFollowers;
+            count.innerText = currentTotal.toLocaleString();
+            heroFollowers.innerText = currentTotal.toLocaleString() + ' Followers';
+
+            if (isFollowing) {
+                btn.classList.remove('bg-slate-800');
+                btn.classList.add('bg-red-600');
+                icon.className = 'fas fa-user-check text-white';
+                text.innerText = 'Following';
+            } else {
+                btn.classList.remove('bg-red-600');
+                btn.classList.add('bg-slate-800');
+                icon.className = 'fas fa-user-plus text-red-400';
+                text.innerText = 'Follow';
+            }
         }
 
-        // 50 Unique Pakistani Team Members Database
-        const pakistaniEmployees = [
-            { name: "Ali Raza", role: "Senior Unity Developer", exp: "6 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Muhammad Usman", role: "Lead 3D Environment Artist", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Bilal Ahmed", role: "Car Physics Programmer", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Zainab Malik", role: "UI/UX Game Designer", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Hamza Tariq", role: "Gameplay Scripter", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Awais Qarni", role: "Monetization & Ads Expert", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Talha Mehmood", role: "Android SDK Integrator", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Saad Farooq", role: "3D Vehicle Modeler", exp: "6 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Fahad Mustafa", role: "Level Designer", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Shoaib Akhtar", role: "QA & Bug Hunter", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Abdullah Khan", role: "Junior Unity Developer", exp: "2 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Danish Ali", role: "Animator & Rigger", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Kashif Riaz", role: "Sound FX Designer", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Usman Ghani", role: "App Store Optimization Expert", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Rehan Butt", role: "Server & Firebase Manager", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Nabeel Ahmed", role: "C# Scripting Expert", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Waqas Latif", role: "Environment Lighting Artist", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Shahzaib Khan", role: "UI/UX Developer", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Muzammil Hussain", role: "Physics Engine Tuner", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Ahsan Iqbal", role: "Multiplayer Integration Engineer", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Zubair Shah", role: "Rigging Specialist", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Imran Khan", role: "AI Pathfinding Developer", exp: "6 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Haris Rauf", role: "Game Tester", exp: "2 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Junaid Jamshed", role: "Shader Graph Artist", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Salman Butt", role: "Optimization Engineer", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Yasir Shah", role: "Cinematic Director", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Rizwan Ahmed", role: "Particle FX Specialist", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Farhan Saeed", role: "UI Animator", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Adnan Siddique", role: "Gameplay Developer", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Shoaib Malik", role: "Build Pipeline Engineer", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Babars Azam", role: "Technical Artist", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Shaheen Afridi", role: "Vehicle Dynamics Scripter", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Hassan Ali", role: "Prop Modeler", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Fawad Alam", role: "Junior Developer", exp: "2 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Sohail Tanvir", role: "Audio Engineer", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Mohammad Amir", role: "Network Scripter", exp: "5 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Sarfaraz Ahmed", role: "Project Coordinator", exp: "6 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Asad Shafiq", role: "Level Scripter", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Azhar Ali", role: "Material Artist", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Shan Masood", role: "Prop Texturing Expert", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Imad Wasim", role: "Database Manager", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Shadab Khan", role: "Game Mechanics Designer", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Faheem Ashraf", role: "Mobile Optimization Expert", exp: "4 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Usama Mir", role: "UI Scripter", exp: "2 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Zaman Khan", role: "QA Automation Tester", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Ihsanullah", role: "Physics Scripter", exp: "2 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Abrar Ahmed", role: "Lighting Tech Artist", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Mohammad Wasim", role: "Gameplay Programmer", exp: "3 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Saim Ayub", role: "Junior 3D Artist", exp: "2 Years Exp", city: "Bahawalpur Studio" },
-            { name: "Sahibzada Farhan", role: "Assistant Game Designer", exp: "2 Years Exp", city: "Bahawalpur Studio" }
-        ];
+        function toggleFollow() {
+            isFollowing = !isFollowing;
+            localStorage.setItem('gv_following', isFollowing);
+            updateFollowUI();
+            showToast(isFollowing ? 'Shukriya! Aapne GameVerse Studio ko Follow kar liya hai.' : 'Aapne GameVerse Studio ko Unfollow kar diya hai.');
+        }
 
-        function showRandomEmployee() {
-            // Pick a random employee out of 50
-            const randomEmp = pakistaniEmployees[Math.floor(Math.random() * pakistaniEmployees.length)];
-            const modal = document.getElementById('interactiveModal');
-            const content = document.getElementById('modalContent');
+        // 2. Download Counter & Monetization Trigger
+        function triggerDownload(el, fileName) {
+            const card = el.closest('.glass-card');
+            const countSpan = card.querySelector('.dl-count');
+            let currentCount = parseInt(countSpan.innerText.replace(/,/g, ''));
+            countSpan.innerText = (currentCount + 1).toLocaleString();
             
-            // Generate deterministic avatar based on name hash or placeholder
-            const avatarUrl = `https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&auto=format&fit=crop&q=80`;
-            
-            content.innerHTML = `
-                <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-red-500 shadow-lg bg-slate-100 flex items-center justify-center text-red-600 font-bold text-2xl">
-                    <i class="fas fa-user-tie"></i>
+            showToast(`Downloading ${fileName}...`);
+            // Note: Real APK link lagane par browser khud file download karega
+        }
+
+        // 3. Upload Modal Functions
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.remove('hidden');
+        }
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.add('hidden');
+        }
+
+        function addNewGame(e) {
+            e.preventDefault();
+            const title = document.getElementById('gameTitle').value;
+            const size = document.getElementById('gameSize').value;
+            const version = document.getElementById('gameVersion').value;
+            const link = document.getElementById('gameLink').value;
+            const desc = document.getElementById('gameDesc').value;
+
+            const container = document.getElementById('gamesContainer');
+            const newCard = document.createElement('div');
+            newCard.className = 'glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition border border-red-500/60';
+            newCard.innerHTML = `
+                <div>
+                    <div class="relative h-48 bg-slate-900 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80" alt="${title}" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase">Android APK • ${size}</span>
+                        <span class="absolute top-3 right-3 bg-green-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">NEW</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">${title}</h3>
+                        <p class="text-slate-400 text-sm mb-4">${desc}</p>
+                        <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span><i class="fas fa-download text-red-500 mr-1"></i> <span class="dl-count">1</span> Downloads</span>
+                            <span>Version ${version}</span>
+                        </div>
+                    </div>
                 </div>
-                <span class="bg-red-100 text-red-600 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">GameVerse 50+ Team Member</span>
-                <h3 class="text-2xl font-black text-slate-900 mt-3">${randomEmp.name}</h3>
-                <p class="text-red-600 font-semibold text-sm mt-1">${randomEmp.role}</p>
-                <p class="text-slate-500 text-xs mt-1 mb-6">${randomEmp.exp} | ${randomEmp.city}</p>
-                <button onclick="showRandomEmployee()" class="red-gradient-btn text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-md transition cursor-pointer">
-                    <i class="fas fa-random mr-1"></i> Show Another Employee
-                </button>
-            `;
-            modal.classList.remove('hidden');
-        }
-
-        function showFeatureAlert(title, desc) {
-            const modal = document.getElementById('interactiveModal');
-            const content = document.getElementById('modalContent');
-            
-            content.innerHTML = `
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl shadow-sm">
-                    <i class="fas fa-info-circle"></i>
+                <div class="p-6 pt-0 flex flex-col gap-2">
+                    <a href="${link}" target="_blank" onclick="triggerDownload(this, '${title}.apk')" 
+                       class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl text-center transition flex items-center justify-center gap-2 shadow-lg shadow-red-600/20">
+                        <i class="fas fa-download"></i> Download APK (Free)
+                    </a>
                 </div>
-                <h3 class="text-2xl font-black text-slate-900 mb-2">${title}</h3>
-                <p class="text-slate-600 text-sm leading-relaxed mb-6">${desc}</p>
-                <button onclick="closeModal()" class="bg-slate-900 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-md transition cursor-pointer">
-                    Got It
-                </button>
             `;
-            modal.classList.remove('hidden');
+            container.prepend(newCard);
+            closeUploadModal();
+            e.target.reset();
+            showToast(`"${title}" website par publish ho gaya hai!`);
         }
 
-        function closeModal() {
-            document.getElementById('interactiveModal').classList.add('hidden');
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
         }
+
+        // Initialize UI on load
+        updateFollowUI();
     </script>
-
 </body>
 </html>
