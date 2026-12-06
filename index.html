@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GameVerse Studio | Official Games, Web Play & APK Hub</title>
-    <meta name="description" content="Official website of GameVerse Studio. CEO Ahmad Imtiaz. Play games online, download official APKs, and explore our Google Play Store titles.">
+    <title>GameVerse Studio | 3D Game & Mobile Development</title>
+    <meta name="description" content="Official website of GameVerse Studio. CEO Ahmad Imtiaz. Professional mobile game development, 3D modeling, UI/UX design, and game programming.">
     <!-- Custom Colorful Round GV Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ef4444'/%3E%3Cstop offset='50%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23grad)'/%3E%3Ctext x='50' y='65' font-size='42' font-weight='900' font-family='Arial, sans-serif' fill='%23ffffff' text-anchor='middle'%3EGV%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
@@ -22,8 +22,9 @@
                 linear-gradient(to bottom, #05070b, #0b0f19);
             background-attachment: fixed;
         }
-        .glass-card { background: rgba(13, 18, 30, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(239, 68, 68, 0.25); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); transition: all 0.3s ease; }
-        .glass-card:hover { border-color: rgba(239, 68, 68, 0.7); transform: translateY(-4px); box-shadow: 0 12px 40px 0 rgba(220, 38, 38, 0.2); }
+        .gradient-text { background: linear-gradient(135deg, #ef4444, #dc2626, #b91c1c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-card { background: rgba(13, 18, 30, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(239, 68, 68, 0.25); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); transition: all 0.25s ease; }
+        .glass-card:hover { border-color: rgba(239, 68, 68, 0.7); transform: translateY(-5px); box-shadow: 0 12px 40px 0 rgba(220, 38, 38, 0.2); }
     </style>
 </head>
 <body class="flex flex-col min-h-screen selection:bg-red-600 selection:text-white">
@@ -35,75 +36,163 @@
                 <span class="text-red-500"><i class="fas fa-gamepad"></i></span> Game<span class="text-red-500">Verse</span>
             </a>
             <div class="hidden md:flex space-x-7 text-slate-300 font-semibold text-sm">
-                <a href="#web-games" class="hover:text-red-400 transition">Play & Download APK</a>
-                <a href="#playstore-games" class="hover:text-red-400 transition">Play Store Games</a>
-                <a href="#trailers" class="hover:text-red-400 transition">Trailers</a>
+                <a href="#services" class="hover:text-red-400 transition">Services</a>
+                <a href="#games" class="hover:text-red-400 transition">Games & Trailers</a>
+                <a href="#web-apk-games" class="hover:text-red-400 transition">Web & APK Games</a>
                 <a href="#about" class="hover:text-red-400 transition">About CEO</a>
+                <a href="#contact" class="hover:text-red-400 transition">Contact</a>
             </div>
-            
             <div class="flex items-center gap-3">
-                <!-- Follow / Unfollow Button -->
+                <!-- NEW: Follow / Unfollow Button -->
                 <button id="followBtn" onclick="toggleFollow()" 
-                    class="bg-slate-800 hover:bg-red-600 border border-red-500/50 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-full transition flex items-center gap-2 shadow-md cursor-pointer">
-                    <i id="followIcon" class="fas fa-user-plus text-red-400"></i> 
+                    class="bg-slate-800 hover:bg-red-600 border border-red-500/50 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-full transition flex items-center gap-2 cursor-pointer">
+                    <i id="followIcon" class="fas fa-user-plus text-red-400"></i>
                     <span id="followText">Follow</span>
-                    <span id="followerCount" class="bg-red-950 text-red-300 px-2 py-0.5 rounded-full text-[11px]">1,450</span>
+                    <span id="followerCount" class="bg-red-950 text-red-300 px-2 py-0.5 rounded-full text-[11px]">1,240</span>
                 </button>
-
                 <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" rel="noopener noreferrer" 
-                   class="hidden sm:flex bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-full transition shadow-lg shadow-red-600/30 items-center gap-2">
-                   <i class="fab fa-google-play"></i> Developer Account
+                   class="hidden sm:flex bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-full transition shadow-lg shadow-red-600/30 items-center gap-2">
+                   <i class="fab fa-google-play"></i> Play Console
                 </a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-36 pb-14 px-6 container mx-auto text-center flex flex-col items-center">
-        <div class="inline-flex items-center gap-2 bg-red-950/80 border border-red-700/50 text-red-400 text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-widest mb-6">
-            <i class="fas fa-fire"></i> Play Online or Download Official APKs
+    <section class="pt-36 pb-20 px-6 container mx-auto text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 bg-red-950/80 border border-red-700/50 text-red-400 text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-widest mb-6 shadow-lg shadow-red-900/20">
+            <i class="fas fa-shield-alt"></i> Professional Game Development Studio
         </div>
-        <h1 class="text-4xl md:text-6xl font-black mb-5 leading-tight max-w-4xl">
-            Official <span class="text-red-500">GameVerse</span> Gaming & Publishing Hub
+        <h1 class="text-4xl md:text-7xl font-black mb-6 leading-tight max-w-4xl">
+            Building Next-Gen <span class="text-red-500">Mobile Games</span> & 3D Experiences
         </h1>
-        <p class="text-slate-400 text-base md:text-lg max-w-2xl mb-8 leading-relaxed">
-            Led by CEO <strong>Ahmad Imtiaz</strong>. Play our exclusive web games directly in your browser, download official Android APKs to your phone, or explore our live titles on Google Play Store.
+        <p class="text-slate-400 text-base md:text-xl max-w-2xl mb-8 leading-relaxed">
+            Led by CEO <strong>Ahmad Imtiaz</strong>. Backed by a professional team of 50 experts, specializing in high-quality 3D game development, UI/UX, and robust game programming.
         </p>
-        <div class="flex flex-wrap gap-4 justify-center mb-10">
-            <a href="#web-games" class="bg-red-600 hover:bg-red-700 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-red-600/30 transition flex items-center gap-2">
-                <i class="fas fa-play"></i> Play & Download Website Games
+        <div class="flex flex-wrap gap-4 justify-center mb-12">
+            <a href="#games" class="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-red-600/30 transition flex items-center gap-3">
+                <i class="fas fa-play-circle text-lg"></i> Watch Game Trailers
             </a>
-            <a href="#playstore-games" class="glass-card hover:bg-slate-800/80 text-white font-semibold px-7 py-3.5 rounded-xl transition flex items-center gap-2">
-                <i class="fab fa-google-play text-green-400"></i> Google Play Store Games
+            <a href="#web-apk-games" class="glass-card hover:bg-slate-800/80 text-white font-bold px-8 py-3.5 rounded-xl transition flex items-center gap-3">
+                <i class="fas fa-download text-red-400"></i> Play & Download Games
+            </a>
+            <a href="tel:03090503003" class="glass-card hover:bg-slate-800/80 text-white font-semibold px-8 py-3.5 rounded-xl transition flex items-center gap-3">
+                <i class="fas fa-phone-alt text-red-400"></i> 03090503003
             </a>
         </div>
 
-        <!-- Quick Stats -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl">
+        <!-- Quick Stats Banner -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl mt-6">
             <div class="glass-card p-4 rounded-xl text-center">
-                <i class="fas fa-gamepad text-red-500 text-xl mb-1"></i>
-                <div class="font-bold text-white text-sm">Instant Web Play</div>
-                <div class="text-xs text-slate-400">No Install Needed</div>
+                <i class="fas fa-award text-red-500 text-xl mb-1"></i>
+                <div class="font-bold text-white text-sm">High Quality</div>
+                <div class="text-xs text-slate-400">ISO Standard Graphics</div>
             </div>
             <div class="glass-card p-4 rounded-xl text-center">
-                <i class="fas fa-mobile-alt text-red-500 text-xl mb-1"></i>
-                <div class="font-bold text-white text-sm">Direct APK</div>
-                <div class="text-xs text-slate-400">1-Click Phone Download</div>
+                <i class="fas fa-clock text-red-500 text-xl mb-1"></i>
+                <div class="font-bold text-white text-sm">09:00 AM to 06:00 PM</div>
+                <div class="text-xs text-slate-400">Office Timings</div>
             </div>
             <div class="glass-card p-4 rounded-xl text-center">
                 <i class="fas fa-users text-red-500 text-xl mb-1"></i>
                 <div class="font-bold text-white text-sm">50 Persons Team</div>
-                <div class="text-xs text-slate-400">09:00 AM - 06:00 PM</div>
+                <div class="text-xs text-slate-400">Expert Developers</div>
             </div>
             <div class="glass-card p-4 rounded-xl text-center">
-                <i class="fas fa-heart text-red-500 text-xl mb-1"></i>
-                <div class="font-bold text-white text-sm" id="heroFollowers">1,450 Followers</div>
-                <div class="text-xs text-slate-400">Studio Community</div>
+                <i class="fas fa-lightbulb text-red-500 text-xl mb-1"></i>
+                <div class="font-bold text-white text-sm">Custom Solutions</div>
+                <div class="text-xs text-slate-400">Unity & SDK Tailored</div>
             </div>
         </div>
     </section>
 
-    <!-- TOP MONETIZATION AD BANNER (AdSense / Adsterra Code Yahan Paste Karein) -->
-    <div class="container mx-auto px-6 mb-12">
-        <div class="max-w-4xl mx-auto bg-slate-900/90 border border-dashed border-red-500/40 rounded-xl p-3 text-center">
-            <span class="text-[10px] uppercase tracking
+    <!-- Games & Video Trailers Section -->
+    <section id="games" class="py-20 bg-slate-950/40 border-t border-red-950/30 backdrop-blur-md">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Featured Game Trailer</h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Watch real gameplay and excellent environment design from our racing titles.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto glass-card rounded-2xl overflow-hidden p-4 border border-red-600/30 shadow-2xl">
+                <div class="relative aspect-video bg-slate-900 rounded-xl overflow-hidden">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/l7EynldIeHg" title="Real Racing Car Exelent environment" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="p-6 text-center">
+                    <span class="text-xs font-bold text-red-500 uppercase tracking-widest bg-red-950/80 px-3 py-1 rounded-full border border-red-800">3D Racing Simulation</span>
+                    <h3 class="text-2xl font-bold mt-3 mb-2">Real Racing Car - Excellent Environment</h3>
+                    <p class="text-slate-400 text-sm mb-6">Experience high-speed drifting, off-road tracks, and next-gen graphic simulations on Android.</p>
+                    <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg shadow-red-600/30">
+                        <i class="fab fa-google-play"></i> View Play Console Games
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- NEW ADDED SECTION A: PLAY STORE GAMES (DIRECT PLAY STORE REDIRECT)  -->
+    <!-- ===================================================================== -->
+    <section id="playstore-list" class="py-16 container mx-auto px-6 border-t border-red-950/30">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold text-green-400 uppercase tracking-widest bg-green-950/70 px-3 py-1 rounded-full border border-green-700/50">Live on Google Play Store</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Play Store Games</h2>
+            <p class="text-slate-400 max-w-xl mx-auto text-sm">Click any live game to open it directly on Google Play Store or visit our Play Console profile.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" rel="noopener noreferrer" class="glass-card p-5 rounded-2xl flex items-center justify-between gap-4">
+                <div>
+                    <div class="text-xs font-bold text-green-400 uppercase">Google Play</div>
+                    <h3 class="text-lg font-bold text-white mt-0.5">Car Drifting: Race Game</h3>
+                    <p class="text-xs text-slate-400 mt-1">Opens Google Play Store</p>
+                </div>
+                <i class="fab fa-google-play text-green-400 text-2xl"></i>
+            </a>
+
+            <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" rel="noopener noreferrer" class="glass-card p-5 rounded-2xl flex items-center justify-between gap-4">
+                <div>
+                    <div class="text-xs font-bold text-green-400 uppercase">Google Play</div>
+                    <h3 class="text-lg font-bold text-white mt-0.5">US Highway Bus Drive 3D</h3>
+                    <p class="text-xs text-slate-400 mt-1">Opens Google Play Store</p>
+                </div>
+                <i class="fab fa-google-play text-green-400 text-2xl"></i>
+            </a>
+
+            <a href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" rel="noopener noreferrer" class="glass-card p-5 rounded-2xl flex items-center justify-between gap-4">
+                <div>
+                    <div class="text-xs font-bold text-green-400 uppercase">Google Play</div>
+                    <h3 class="text-lg font-bold text-white mt-0.5">Vice City Crime Simulator</h3>
+                    <p class="text-xs text-slate-400 mt-1">Opens Google Play Store</p>
+                </div>
+                <i class="fab fa-google-play text-green-400 text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- NEW ADDED SECTION B: WEBSITE GAMES (PLAY ON SITE + DOWNLOAD APK)      -->
+    <!-- ===================================================================== -->
+    <section id="web-apk-games" class="py-16 bg-slate-950/40 container mx-auto px-6 border-t border-red-950/30">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <div>
+                <span class="text-xs font-bold text-red-500 uppercase tracking-widest bg-red-950/80 px-3 py-1 rounded-full border border-red-800">Exclusive Website Hub</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-3">Play Online & Download APK</h2>
+                <p class="text-slate-400 text-sm mt-1">Play directly on the website or download the APK on your mobile device.</p>
+            </div>
+            <button onclick="openUploadModal()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-5 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                <i class="fas fa-plus-circle"></i> Add Website Game
+            </button>
+        </div>
+
+        <!-- Ad / Earning Slot (Paste AdSense / Adsterra / Monetag script here) -->
+        <div class="mb-8 bg-slate-900/90 border border-dashed border-red-500/40 rounded-xl p-3 text-center text-xs text-slate-400">
+            <i class="fas fa-coins text-yellow-400 mr-1"></i> Website Ad / Monetization Slot (Paste AdSense / Adsterra / Monetag code here for monthly payout)
+        </div>
+
+        <div id="webApkGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+                <div>
+                    <span class="text-[11px] font-bold text-red-400 uppercase">APK • 80 MB</span>
+                    <h3 class="text-xl font-bold mt-1 mb-2">Street Drift Pro 3D</h3>
+                    <p class="text-slate-400 text-sm mb-5">Play in browser or download the APK
