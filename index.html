@@ -1,210 +1,263 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fast Image Compressor & Resizer</title>
+    <title>GameVerse Studio | Mobile Games & Action Simulations</title>
+    <meta name="description" content="Official GameVerse Studio website led by Ahmad Imtiaz. Top-tier car racing, bus simulators, and action games on Google Play Store.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
-        .container { background: #fff; border-radius: 8px; padding: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 500px; width: 100%; text-align: center; }
-        h2 { margin-bottom: 20px; color: #333; }
-        input[type="file"] { margin: 15px 0; }
-        .controls { margin: 15px 0; }
-        label { font-size: 14px; font-weight: bold; }
-        input[type="range"] { width: 80%; }
-        button { background: #28a745; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 15px; }
-        button:hover { background: #218838; }
-        .output { margin-top: 20px; }
-        img { max-width: 100%; border-radius: 5px; margin-top: 10px; }
-
-        /* Added Sections matching your clean light card theme */
-        .section-box { background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 500px; width: 100%; margin-top: 20px; box-sizing: border-box; }
-        .section-box h3 { margin-top: 0; margin-bottom: 12px; color: #333; text-align: center; }
-        .follow-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .follow-btn { background: #222; color: #fff; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; font-size: 14px; margin-top: 0; }
-        .follow-btn.following { background: #dc3545; }
-        .ad-slot { border: 1px dashed #bbb; background: #fafafa; padding: 12px; border-radius: 6px; text-align: center; font-size: 12px; color: #666; margin-bottom: 15px; }
-        .game-item { border: 1px solid #e5e7eb; border-radius: 6px; padding: 14px; margin-bottom: 12px; background: #fafafa; }
-        .game-title { font-weight: bold; color: #222; font-size: 15px; margin-bottom: 4px; }
-        .game-meta { font-size: 12px; color: #666; margin-bottom: 10px; }
-        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-play { background: #28a745; color: #fff; border: none; padding: 8px 14px; border-radius: 5px; cursor: pointer; font-size: 13px; margin-top: 0; }
-        .btn-apk { background: #007bff; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 5px; font-size: 13px; display: inline-block; }
-        .btn-store { background: #198754; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 5px; font-size: 13px; display: inline-block; }
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; justify-content: center; align-items: center; padding: 15px; z-index: 999; }
-        .modal-card { background: #fff; border-radius: 8px; padding: 20px; max-width: 700px; width: 100%; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .close-btn { background: #dc3545; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; margin-top: 0; }
-        iframe.game-frame { width: 100%; height: 380px; border: 0; border-radius: 6px; background: #000; }
+        body { background-color: #0b0f19; color: #f3f4f6; font-family: 'Inter', system-ui, sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-card:hover { border-color: rgba(59, 130, 246, 0.5); transform: translateY(-5px); }
     </style>
 </head>
-<body>
+<body class="flex flex-col min-h-screen selection:bg-blue-600 selection:text-white">
 
-<div class="container">
-    <h2>Image Compressor</h2>
-    <input type="file" id="upload" accept="image/*">
-    
-    <div class="controls">
-        <label for="quality">Quality (<span id="quality-val">80</span>%):</label><br>
-        <input type="range" id="quality" min="10" max="100" value="80">
-    </div>
-
-    <button onclick="compressImage()">Compress Image</button>
-
-    <div class="output" id="output-section" style="display:none;">
-        <h3>Compressed Preview:</h3>
-        <img id="preview" alt="Compressed Preview">
-        <br>
-        <a id="download-btn" href="#" download="compressed_image.jpg">
-            <button style="background:#007bff;">Download Image</button>
-        </a>
-    </div>
-</div>
-
-<!-- 1. Follow / Unfollow Box -->
-<div class="section-box">
-    <div class="follow-bar">
-        <div>
-            <strong>Studio / Page Updates</strong><br>
-            <span style="font-size:12px; color:#666;">Followers: <span id="follower-count">1,240</span></span>
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-slate-800/80">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black tracking-wider gradient-text flex items-center gap-2">
+                <i class="fas fa-gamepad text-blue-500"></i> GAMEVERSE
+            </a>
+            <div class="hidden md:flex space-x-8 text-slate-300 font-semibold text-sm">
+                <a href="#games" class="hover:text-blue-400 transition">Games & Trailers</a>
+                <a href="#website-games" class="hover:text-blue-400 transition">Web & APK Games</a>
+                <a href="#team" class="hover:text-blue-400 transition">Leadership & Team</a>
+                <a href="#contact" class="hover:text-blue-400 transition">Contact Us</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <!-- NEW: Follow / Unfollow Button -->
+                <button id="followBtn" onclick="toggleFollow()"
+                    class="glass-card hover:bg-slate-800 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-full transition flex items-center gap-2 cursor-pointer">
+                    <i id="followIcon" class="fas fa-user-plus text-blue-400"></i>
+                    <span id="followText">Follow</span>
+                    <span id="followerCount" class="bg-blue-950 text-blue-300 px-2 py-0.5 rounded-full text-[11px]">1,240</span>
+                </button>
+                <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" 
+                   class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-full transition shadow-lg shadow-blue-500/25 flex items-center gap-2">
+                   <i class="fab fa-google-play"></i> Play Store Profile
+                </a>
+            </div>
         </div>
-        <button id="follow-btn" class="follow-btn" onclick="toggleFollow()">Follow</button>
-    </div>
-</div>
+    </nav>
 
-<!-- 2. Website Games (Play Online + Download APK) & Earning Ad Slot -->
-<div class="section-box">
-    <h3>Website Games (Play & APK)</h3>
-
-    <!-- Earning / Ad Slot: Paste AdSense / Adsterra / Monetag script here -->
-    <div class="ad-slot" id="earning-ad-slot">
-        Ad / Earning Slot — Paste AdSense, Adsterra, or Monetag code here
-    </div>
-
-    <div class="game-item">
-        <div class="game-title">Street Drift Pro 3D</div>
-        <div class="game-meta">Play directly on website or download APK to phone (80 MB)</div>
-        <div class="btn-row">
-            <button class="btn-play" onclick="openGame('Street Drift Pro 3D', 'https://play.famobi.com/drift-cup-racing')">Play on Website</button>
-            <a class="btn-apk" href="YOUR_APK_LINK_HERE.apk" download onclick="alert('Starting APK download...')">Download APK</a>
+    <!-- Hero Section -->
+    <section class="pt-36 pb-20 px-6 container mx-auto text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 bg-blue-950/80 border border-blue-700/50 text-blue-400 text-xs px-4 py-1.5 rounded-full font-bold uppercase tracking-widest mb-6">
+            <i class="fas fa-rocket"></i> Next-Gen Gaming Studio
         </div>
-    </div>
-
-    <div class="game-item">
-        <div class="game-title">Mountain 4x4 Jeep</div>
-        <div class="game-meta">Play directly on website or download APK to phone (92 MB)</div>
-        <div class="btn-row">
-            <button class="btn-play" onclick="openGame('Mountain 4x4 Jeep', 'https://play.famobi.com/moto-x3m')">Play on Website</button>
-            <a class="btn-apk" href="YOUR_APK_LINK_HERE.apk" download onclick="alert('Starting APK download...')">Download APK</a>
+        <h1 class="text-4xl md:text-7xl font-black mb-6 leading-tight max-w-4xl">
+            Crafting Epic Mobile <span class="gradient-text">Simulations & Action</span> Games
+        </h1>
+        <p class="text-slate-400 text-base md:text-xl max-w-2xl mb-10 leading-relaxed">
+            Founded by <strong>Ahmad Imtiaz</strong>, GameVerse creates immersive driving, bus simulation, and high-speed racing experiences on Android.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="#games" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-blue-600/30 transition flex items-center gap-3">
+                <i class="fas fa-play-circle text-lg"></i> Watch Trailers & Play
+            </a>
+            <a href="#website-games" class="glass-card hover:bg-slate-800/80 text-white font-bold px-8 py-3.5 rounded-xl transition flex items-center gap-3">
+                <i class="fas fa-download text-blue-400"></i> Web Play & APK
+            </a>
+            <a href="mailto:contact@gameverse.com" class="glass-card hover:bg-slate-800/80 text-white font-semibold px-8 py-3.5 rounded-xl transition flex items-center gap-3">
+                <i class="fas fa-envelope text-blue-400"></i> Get In Touch
+            </a>
         </div>
-    </div>
-</div>
+    </section>
 
-<!-- 3. Google Play Store Games (Direct Play Store Link) -->
-<div class="section-box">
-    <h3>Google Play Store Games</h3>
+    <!-- Featured Games & Video Trailers -->
+    <section id="games" class="py-20 bg-slate-950/60 border-t border-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Featured Titles & Video Trailers</h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Explore high-octane mobile titles with real gameplay video previews.</p>
+            </div>
 
-    <div class="game-item">
-        <div class="game-title">Car Drifting: Race Game</div>
-        <div class="game-meta">Live on Google Play Store</div>
-        <a class="btn-store" href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" rel="noopener noreferrer">Open on Play Store</a>
-    </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-    <div class="game-item">
-        <div class="game-title">US Highway Bus Drive 3D</div>
-        <div class="game-meta">Live on Google Play Store</div>
-        <a class="btn-store" href="https://play.google.com/store/apps/developer?id=Bluewire+Tech" target="_blank" rel="noopener noreferrer">Open on Play Store</a>
-    </div>
-</div>
+                <!-- Game 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden transition duration-300">
+                    <div class="relative aspect-video bg-slate-900">
+                        <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?controls=1" title="Multi-Terrain Racing Trailer" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">3D Racing</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Multi-Terrain Car Racing 3D</h3>
+                        <p class="text-slate-400 text-sm mb-6">Extreme off-road physics, customizable sport vehicles, and dynamic track conditions.</p>
+                        <a href="https://play.google.com/store" target="_blank" class="block text-center bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white font-bold py-2.5 rounded-lg border border-blue-500/30 transition">
+                            <i class="fab fa-google-play mr-2"></i> Download on Play Store
+                        </a>
+                    </div>
+                </div>
 
-<!-- Web Play Modal -->
-<div class="modal-backdrop" id="game-modal">
-    <div class="modal-card">
-        <div class="modal-header">
-            <strong id="modal-title">Playing Game</strong>
-            <button class="close-btn" onclick="closeGame()">Close</button>
+                <!-- Game 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden transition duration-300">
+                    <div class="relative aspect-video bg-slate-900">
+                        <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?controls=1" title="Highway Bus Simulator Trailer" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Simulator</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Highway Bus Simulator Pro</h3>
+                        <p class="text-slate-400 text-sm mb-6">Master long-distance passenger transport across intricate highway systems & urban routes.</p>
+                        <a href="https://play.google.com/store" target="_blank" class="block text-center bg-purple-600/20 hover:bg-purple-600 text-purple-400 hover:text-white font-bold py-2.5 rounded-lg border border-purple-500/30 transition">
+                            <i class="fab fa-google-play mr-2"></i> Download on Play Store
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Game 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden transition duration-300">
+                    <div class="relative aspect-video bg-slate-900">
+                        <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?controls=1" title="Police Simulator Trailer" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Action Driving</span>
+                        <h3 class="text-xl font-bold mt-1 mb-2">Police Car Chase Driving</h3>
+                        <p class="text-slate-400 text-sm mb-6">High-speed urban intercepts, emergency missions, and tactical police operations.</p>
+                        <a href="https://play.google.com/store" target="_blank" class="block text-center bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white font-bold py-2.5 rounded-lg border border-emerald-500/30 transition">
+                            <i class="fab fa-google-play mr-2"></i> Download on Play Store
+                        </a>
+                    </div>
+                </div>
+
+            </div>
         </div>
-        <iframe id="modal-frame" class="game-frame" src="" allowfullscreen></iframe>
-    </div>
-</div>
+    </section>
 
-<script>
-    const qualityInput = document.getElementById('quality');
-    const qualityVal = document.getElementById('quality-val');
-    qualityInput.oninput = () => qualityVal.textContent = qualityInput.value;
+    <!-- ===================================================================== -->
+    <!-- NEW ADDED SECTION: WEBSITE EXCLUSIVE GAMES (PLAY ONLINE + DOWNLOAD APK) -->
+    <!-- ===================================================================== -->
+    <section id="website-games" class="py-20 container mx-auto px-6 border-t border-slate-900">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
+            <div class="text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-3">Website Games & <span class="gradient-text">APK Downloads</span></h2>
+                <p class="text-slate-400 max-w-xl text-sm md:text-base">Play directly on the website or download the APK to your mobile phone.</p>
+            </div>
+            <button onclick="openAddGameModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase px-5 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                <i class="fas fa-plus"></i> Add Website Game
+            </button>
+        </div>
 
-    function compressImage() {
-        const fileInput = document.getElementById('upload');
-        if (!fileInput.files[0]) {
-            alert('Please select an image first!');
-            return;
-        }
+        <!-- Ad / Earning Slot (Paste AdSense / Adsterra / Monetag script here) -->
+        <div class="mb-10 glass-card rounded-xl p-3 text-center text-xs text-slate-400 border border-dashed border-blue-500/30">
+            <i class="fas fa-coins text-blue-400 mr-1"></i> Website Ad / Monetization Slot (Paste AdSense / Adsterra / Monetag code here)
+        </div>
 
-        const file = fileInput.files[0];
-        const reader = new FileReader();
+        <div id="websiteGamesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition duration-300">
+                <div>
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Web Play + APK</span>
+                    <h3 class="text-xl font-bold mt-1 mb-2">City Drift Master</h3>
+                    <p class="text-slate-400 text-sm mb-6">Play right on the website or download the APK file to your Android phone.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="openWebGame('City Drift Master', 'https://play.famobi.com/drift-cup-racing')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-2.5 rounded-lg transition cursor-pointer">
+                        <i class="fas fa-play mr-1"></i> Play Now
+                    </button>
+                    <a href="YOUR_DIRECT_APK_LINK_HERE.apk" download onclick="notifyApk('City_Drift_Master.apk')" class="bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white font-bold text-xs py-2.5 rounded-lg border border-blue-500/30 text-center transition">
+                        <i class="fas fa-download mr-1"></i> Download APK
+                    </a>
+                </div>
+            </div>
 
-        reader.onload = function(event) {
-            const img = new Image();
-            img.src = event.target.result;
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition duration-300">
+                <div>
+                    <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Web Play + APK</span>
+                    <h3 class="text-xl font-bold mt-1 mb-2">Offroad Stunt Racer</h3>
+                    <p class="text-slate-400 text-sm mb-6">Launch directly in browser or download the mobile APK package.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="openWebGame('Offroad Stunt Racer', 'https://play.famobi.com/moto-x3m')" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs py-2.5 rounded-lg transition cursor-pointer">
+                        <i class="fas fa-play mr-1"></i> Play Now
+                    </button>
+                    <a href="YOUR_DIRECT_APK_LINK_HERE.apk" download onclick="notifyApk('Offroad_Stunt_Racer.apk')" class="bg-purple-600/20 hover:bg-purple-600 text-purple-400 hover:text-white font-bold text-xs py-2.5 rounded-lg border border-purple-500/30 text-center transition">
+                        <i class="fas fa-download mr-1"></i> Download APK
+                    </a>
+                </div>
+            </div>
 
-            img.onload = function() {
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition duration-300">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Web Play + APK</span>
+                    <h3 class="text-xl font-bold mt-1 mb-2">Metro Coach Park</h3>
+                    <p class="text-slate-400 text-sm mb-6">Play online on this page or download the APK for mobile gameplay.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="openWebGame('Metro Coach Park', 'https://play.famobi.com/bus-parking-3d')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2.5 rounded-lg transition cursor-pointer">
+                        <i class="fas fa-play mr-1"></i> Play Now
+                    </button>
+                    <a href="YOUR_DIRECT_APK_LINK_HERE.apk" download onclick="notifyApk('Metro_Coach_Park.apk')" class="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white font-bold text-xs py-2.5 rounded-lg border border-emerald-500/30 text-center transition">
+                        <i class="fas fa-download mr-1"></i> Download APK
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                canvas.width = img.width;
-                canvas.height = img.height;
+    <!-- Leadership & Team Section -->
+    <section id="team" class="py-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Leadership & Development Team</h2>
+            <p class="text-slate-400 max-w-xl mx-auto">The visionaries and engineers driving GameVerse forward.</p>
+        </div>
 
-                ctx.drawImage(img, 0, 0, img.width, img.height);
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <!-- CEO Profile -->
+            <div class="glass-card p-8 rounded-2xl flex flex-col md:flex-row items-center gap-6">
+                <img src="https://ui-avatars.com/api/?name=Ahmad+Imtiaz&background=2563eb&color=fff&size=200" 
+                     alt="Ahmad Imtiaz - CEO" 
+                     class="w-28 h-28 rounded-2xl object-cover border-2 border-blue-500 shadow-lg shadow-blue-500/20">
+                <div class="text-center md:text-left">
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Founder & CEO</span>
+                    <h3 class="text-2xl font-extrabold">Ahmad Imtiaz</h3>
+                    <p class="text-slate-400 text-sm mt-2 mb-4">Lead Executive & Executive Director of GameVerse Studio. Overseeing mobile gaming strategy, SDK monetization, and publishing operations.</p>
+                    <div class="flex justify-center md:justify-start gap-4 text-lg">
+                        <a href="https://linkedin.com" target="_blank" class="text-slate-400 hover:text-blue-400 transition" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:ahmad@gameverse.com" class="text-slate-400 hover:text-blue-400 transition" title="Direct Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://github.com" target="_blank" class="text-slate-400 hover:text-blue-400 transition" title="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
 
-                const quality = qualityInput.value / 100;
-                const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+            <!-- Lead Developer Profile -->
+            <div class="glass-card p-8 rounded-2xl flex flex-col md:flex-row items-center gap-6">
+                <img src="https://ui-avatars.com/api/?name=Umar+Anjum&background=9333ea&color=fff&size=200" 
+                     alt="Umar Anjum - Developer" 
+                     class="w-28 h-28 rounded-2xl object-cover border-2 border-purple-500 shadow-lg shadow-purple-500/20">
+                <div class="text-center md:text-left">
+                    <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Lead Unity Developer</span>
+                    <h3 class="text-2xl font-extrabold">Umar Anjum</h3>
+                    <p class="text-slate-400 text-sm mt-2 mb-4">Specializing in cross-platform Unity engine physics, AdMob integration, and high-performance game mechanics optimization.</p>
+                    <div class="flex justify-center md:justify-start gap-4 text-lg">
+                        <a href="https://linkedin.com" target="_blank" class="text-slate-400 hover:text-purple-400 transition" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="mailto:dev@gameverse.com" class="text-slate-400 hover:text-purple-400 transition" title="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                document.getElementById('preview').src = compressedDataUrl;
-                document.getElementById('download-btn').href = compressedDataUrl;
-                document.getElementById('output-section').style.display = 'block';
-            };
-        };
-
-        reader.readAsDataURL(file);
-    }
-
-    // Follow / Unfollow logic
-    let isFollowed = localStorage.getItem('site_followed') === 'true';
-    const baseFollowers = 1240;
-
-    function updateFollowUI() {
-        const btn = document.getElementById('follow-btn');
-        const countEl = document.getElementById('follower-count');
-        countEl.textContent = (isFollowed ? baseFollowers + 1 : baseFollowers).toLocaleString();
-        if (isFollowed) {
-            btn.textContent = 'Following (Unfollow)';
-            btn.classList.add('following');
-        } else {
-            btn.textContent = 'Follow';
-            btn.classList.remove('following');
-        }
-    }
-
-    function toggleFollow() {
-        isFollowed = !isFollowed;
-        localStorage.setItem('site_followed', isFollowed);
-        updateFollowUI();
-    }
-
-    // Play on website modal logic
-    function openGame(title, url) {
-        document.getElementById('modal-title').textContent = title;
-        document.getElementById('modal-frame').src = url;
-        document.getElementById('game-modal').style.display = 'flex';
-    }
-
-    function closeGame() {
-        document.getElementById('modal-frame').src = '';
-        document.getElementById('game-modal').style.display = 'none';
-    }
-
-    updateFollowUI();
-</script>
-
-</body>
-</html>
+    <!-- Footer & Working Links -->
+    <footer id="contact" class="bg-slate-950 border-t border-slate-900 mt-auto py-12">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-slate-400 text-sm">
+            <div>
+                <a href="#" class="text-xl font-black gradient-text mb-4 inline-block">GAMEVERSE STUDIO</a>
+                <p class="leading-relaxed">Dedicated to developing immersive mobile games, high-speed racing simulations, and innovative user experiences on Google Play.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Direct Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="mailto:contact@gameverse.com" class="hover:text-blue-400 transition flex items-center gap-2"><i class="fas fa-envelope text-blue-500"></i> contact@gameverse.com</a></li>
+                    <li><a href="https://linkedin.com" target="_blank" class="hover:text-blue-400 transition flex items-center gap-2"><i class="fab fa-linkedin text-blue-500"></i> LinkedIn Company Page</a></li>
+                    <li><a href="https://play.google.com/store" target="_blank" class="hover:text-blue-400 transition flex items-center gap-2"><i class="fab fa-google-play text-green-500"></i> Google Play Developer Page</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Monetization & Compliance</h4>
+                <p class="mb-3">Official publisher verification and monetization assets hosted directly via root repository.</p>
+                <a href="/app-ads.txt" class="text-xs bg-slate-900 hover:bg-slate-800 text-blue-400 px-3 py-2 rounded border border-
