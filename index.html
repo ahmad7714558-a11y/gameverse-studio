@@ -26,23 +26,13 @@
             </a>
             <div class="hidden md:flex space-x-8 text-slate-300 font-semibold text-sm">
                 <a href="#games" class="hover:text-blue-400 transition">Games & Trailers</a>
-                <a href="#website-games" class="hover:text-blue-400 transition">Web & APK Games</a>
                 <a href="#team" class="hover:text-blue-400 transition">Leadership & Team</a>
                 <a href="#contact" class="hover:text-blue-400 transition">Contact Us</a>
             </div>
-            <div class="flex items-center gap-3">
-                <!-- NEW: Follow / Unfollow Button -->
-                <button id="followBtn" onclick="toggleFollow()"
-                    class="glass-card hover:bg-slate-800 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-full transition flex items-center gap-2 cursor-pointer">
-                    <i id="followIcon" class="fas fa-user-plus text-blue-400"></i>
-                    <span id="followText">Follow</span>
-                    <span id="followerCount" class="bg-blue-950 text-blue-300 px-2 py-0.5 rounded-full text-[11px]">1,240</span>
-                </button>
-                <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" 
-                   class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-full transition shadow-lg shadow-blue-500/25 flex items-center gap-2">
-                   <i class="fab fa-google-play"></i> Play Store Profile
-                </a>
-            </div>
+            <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" 
+               class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase px-5 py-2.5 rounded-full transition shadow-lg shadow-blue-500/25 flex items-center gap-2">
+               <i class="fab fa-google-play"></i> Play Store Profile
+            </a>
         </div>
     </nav>
 
@@ -60,9 +50,6 @@
         <div class="flex flex-wrap gap-4 justify-center">
             <a href="#games" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-blue-600/30 transition flex items-center gap-3">
                 <i class="fas fa-play-circle text-lg"></i> Watch Trailers & Play
-            </a>
-            <a href="#website-games" class="glass-card hover:bg-slate-800/80 text-white font-bold px-8 py-3.5 rounded-xl transition flex items-center gap-3">
-                <i class="fas fa-download text-blue-400"></i> Web Play & APK
             </a>
             <a href="mailto:contact@gameverse.com" class="glass-card hover:bg-slate-800/80 text-white font-semibold px-8 py-3.5 rounded-xl transition flex items-center gap-3">
                 <i class="fas fa-envelope text-blue-400"></i> Get In Touch
@@ -129,76 +116,6 @@
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- NEW ADDED SECTION: WEBSITE EXCLUSIVE GAMES (PLAY ONLINE + DOWNLOAD APK) -->
-    <!-- ===================================================================== -->
-    <section id="website-games" class="py-20 container mx-auto px-6 border-t border-slate-900">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
-            <div class="text-center md:text-left">
-                <h2 class="text-3xl md:text-5xl font-extrabold mb-3">Website Games & <span class="gradient-text">APK Downloads</span></h2>
-                <p class="text-slate-400 max-w-xl text-sm md:text-base">Play directly on the website or download the APK to your mobile phone.</p>
-            </div>
-            <button onclick="openAddGameModal()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase px-5 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer">
-                <i class="fas fa-plus"></i> Add Website Game
-            </button>
-        </div>
-
-        <!-- Ad / Earning Slot (Paste AdSense / Adsterra / Monetag script here) -->
-        <div class="mb-10 glass-card rounded-xl p-3 text-center text-xs text-slate-400 border border-dashed border-blue-500/30">
-            <i class="fas fa-coins text-blue-400 mr-1"></i> Website Ad / Monetization Slot (Paste AdSense / Adsterra / Monetag code here)
-        </div>
-
-        <div id="websiteGamesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition duration-300">
-                <div>
-                    <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Web Play + APK</span>
-                    <h3 class="text-xl font-bold mt-1 mb-2">City Drift Master</h3>
-                    <p class="text-slate-400 text-sm mb-6">Play right on the website or download the APK file to your Android phone.</p>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="openWebGame('City Drift Master', 'https://play.famobi.com/drift-cup-racing')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-2.5 rounded-lg transition cursor-pointer">
-                        <i class="fas fa-play mr-1"></i> Play Now
-                    </button>
-                    <a href="YOUR_DIRECT_APK_LINK_HERE.apk" download onclick="notifyApk('City_Drift_Master.apk')" class="bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white font-bold text-xs py-2.5 rounded-lg border border-blue-500/30 text-center transition">
-                        <i class="fas fa-download mr-1"></i> Download APK
-                    </a>
-                </div>
-            </div>
-
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition duration-300">
-                <div>
-                    <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Web Play + APK</span>
-                    <h3 class="text-xl font-bold mt-1 mb-2">Offroad Stunt Racer</h3>
-                    <p class="text-slate-400 text-sm mb-6">Launch directly in browser or download the mobile APK package.</p>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="openWebGame('Offroad Stunt Racer', 'https://play.famobi.com/moto-x3m')" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs py-2.5 rounded-lg transition cursor-pointer">
-                        <i class="fas fa-play mr-1"></i> Play Now
-                    </button>
-                    <a href="YOUR_DIRECT_APK_LINK_HERE.apk" download onclick="notifyApk('Offroad_Stunt_Racer.apk')" class="bg-purple-600/20 hover:bg-purple-600 text-purple-400 hover:text-white font-bold text-xs py-2.5 rounded-lg border border-purple-500/30 text-center transition">
-                        <i class="fas fa-download mr-1"></i> Download APK
-                    </a>
-                </div>
-            </div>
-
-            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition duration-300">
-                <div>
-                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Web Play + APK</span>
-                    <h3 class="text-xl font-bold mt-1 mb-2">Metro Coach Park</h3>
-                    <p class="text-slate-400 text-sm mb-6">Play online on this page or download the APK for mobile gameplay.</p>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="openWebGame('Metro Coach Park', 'https://play.famobi.com/bus-parking-3d')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2.5 rounded-lg transition cursor-pointer">
-                        <i class="fas fa-play mr-1"></i> Play Now
-                    </button>
-                    <a href="YOUR_DIRECT_APK_LINK_HERE.apk" download onclick="notifyApk('Metro_Coach_Park.apk')" class="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white font-bold text-xs py-2.5 rounded-lg border border-emerald-500/30 text-center transition">
-                        <i class="fas fa-download mr-1"></i> Download APK
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Leadership & Team Section -->
     <section id="team" class="py-20 container mx-auto px-6">
         <div class="text-center mb-16">
@@ -260,4 +177,17 @@
             <div>
                 <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-wider">Monetization & Compliance</h4>
                 <p class="mb-3">Official publisher verification and monetization assets hosted directly via root repository.</p>
-                <a href="/app-ads.txt" class="text-xs bg-slate-900 hover:bg-slate-800 text-blue-400 px-3 py-2 rounded border border-
+                <a href="/app-ads.txt" class="text-xs bg-slate-900 hover:bg-slate-800 text-blue-400 px-3 py-2 rounded border border-slate-800 inline-block transition">
+                    <i class="fas fa-file-code mr-1"></i> View app-ads.txt
+                </a>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 border-t border-slate-900/80 pt-6 text-center text-xs text-slate-500">
+            <p>Managed & Developed by <strong>Ahmad Imtiaz</strong> | CEO & Founder, <strong>GameVerse</strong></p>
+            <p class="mt-1">© 2026 GameVerse. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
