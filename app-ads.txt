@@ -4,6 +4,20 @@ google.com, pub-1837884365804970, DIRECT, f08c47fec0942fa0
 google.com, pub-3218459426710912, DIRECT, f08c47fec0942fa0
 google.com, pub-6848109406335521, DIRECT, f08c47fec0942fa0
 google.com, pub-4589464102363349, DIRECT, f08c47fec0942fa0
+google.com, pub-4454998393970023, DIRECT, f08c47fec0942fa0
+applovin.com, 96e44e8052939300a7265a70fdd75842, DIRECT
+pangleglobal.com, 5035833, DIRECT
+vungle.com, 6a22a664ea81da7b6841269c, DIRECT, c107d686becd2d77
+tappx.com, df8fcb7a2, DIRECT, 9f375a07da0318ec
+tappx.com, sb82dfd02, DIRECT, 9f375a07da0318ec
+tappx.com, edb2ad588, DIRECT, 9f375a07da0318ec
+tappx.com, me30fc85b, DIRECT, 9f375a07da0318ec
+tappx.com, qfb583702, DIRECT, 9f375a07da0318ec
+tappx.com, xe30dca14, DIRECT, 9f375a07da0318ec
+tappx.com, x8e076a9f, DIRECT, 9f375a07da0318ec
+tappx.com, kde8eb277, DIRECT, 9f375a07da0318ec
+tappx.com, yfee7ee8f, DIRECT, 9f375a07da0318ec
+tappx.com, m1c7aaffb, DIRECT, 9f375a07da0318ec
 google.com, pub-6151720204273327, RESELLER, f08c47fec0942fa0
 bidfuse.com, bfg4212026619, DIRECT
 mintegral.com, 54905, DIRECT, 0aeed750c80d6423
